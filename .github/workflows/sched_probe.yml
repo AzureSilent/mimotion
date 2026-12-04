@@ -1,0 +1,13 @@
+name: schedule probe
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping
+        run: echo "SCHEDULED ${{ github.event_name }} at $(date -u)"
